@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Philosophy Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            color: #ff6b6b;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background-color: #2c2c2c;
+            color: #ff6b6b;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: #252525;
+            cursor: pointer;
+        }
+
+        .content-cell {
+            min-width: 300px;
+        }
+
+        .interactive-content {
+            display: none;
+            padding: 20px;
+            background-color: #252525;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .gallery-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.05);
+        }
+
+        .voice-controls {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button {
+            padding: 8px 16px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #ff5252;
+        }
+
+        button:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background-color: #333;
+            margin-top: 10px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #ff6b6b;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relationship Philosophy & Experiences</h1>
+        
+        <div class="table-container">
+            <table id="philosophyTable">
+                <thead>
+                    <tr>
+                        <th>Topic</th>
+                        <th>Content</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-topic="monogamy-era">
+                        <td>The Monogamy Era</td>
+                        <td class="content-cell">Emotional draining experiences with commitment expectations...</td>
+                    </tr>
+                    <tr data-topic="bigamy-era">
+                        <td>The Bigamy Era</td>
+                        <td class="content-cell">Experiences with multiple commitments and broken promises...</td>
+                    </tr>
+                    <tr data-topic="ex-era">
+                        <td>The Ex Era</td>
+                        <td class="content-cell">Dealing with past relationships and lack of closure...</td>
+                    </tr>
+                    <tr data-topic="open-vs-closed">
+                        <td>Open vs Closed Relationships</td>
+                        <td class="content-cell">Why open relationships are preferred over traditional commitments...</td>
+                    </tr>
+                    <tr data-topic="loyalty-trust">
+                        <td>Loyalty & Trust</td>
+                        <td class="content-cell">Importance of loyalty and rebuilding trust after betrayal...</td>
+                    </tr>
+                    <tr data-topic="future-relationships">
+                        <td>Future Relationship Goals</td>
+                        <td class="content-cell">Desire for polygamous relationships with clear boundaries...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Interactive Content Container -->
+        <div id="interactiveContent"></div>
+    </div>
+
+    <script>
+        // Audio Context for Text-to-Speech
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        let currentSpeech = null;
+
+        // Content Data
+        const contentData = {
+            "monogamy-era": {
+                title: "The Monogamy Era",
+                text: "Emotional draining experiences with commitment expectations. When you're emotionally drained and incompatible, there's no forever. Don't settle for friendship when you want more - throw it away if it doesn't work.",
+                images: [
+                    "https://picsum.photos/seed/monogamy1/300/200.jpg",
+                    "https://picsum.photos/seed/monogamy2/300/200.jpg"
+                ]
+            },
+            "bigamy-era": {
+                title: "The Bigamy Era",
+                text: "Experiences with multiple commitments and broken promises. When someone breaks your heart repeatedly, it's better to move on. Don't stay with someone who can't commit properly.",
+                images: [
+                    "https://picsum.photos/seed/bigamy1/300/200.jpg",
+                    "https://picsum.photos/seed/bigamy2/300/200.jpg"
+                ]
+            },
+            "ex-era": {
+                title: "The Ex Era",
+                text: "Dealing with past relationships and lack of closure. When an ex comes back or causes confusion, cut them out completely. Focus on new beginnings rather than revisiting pain.",
+                images: [
+                    "https://picsum.photos/seed/ex1/300/200.jpg",
+                    "https://picsum.photos/seed/ex2/300/200.jpg"
+                ]
+            },
+            "open-vs-closed": {
+                title: "Open vs Closed Relationships",
+                text: "Why open relationships are preferred over traditional commitments. In open relationships, everyone has equal choice and freedom. It eliminates pressure and allows genuine connections without forced exclusivity.",
+                images: [
+                    "https://picsum.photos/seed/open1/300/200.jpg",
+                    "https://picsum.photos/seed/open2/300/200.jpg"
+                ]
+            },
+            "loyalty-trust": {
+                title: "Loyalty & Trust",
+                text: "Importance of loyalty and rebuilding trust after betrayal. True love means being able to rebuild trust even after mistakes. Without loyalty, any relationship is doomed to fail.",
+                images: [
+                    "https://picsum.photos/seed/trust1/300/200.jpg",
+                    "https://picsum.photos/seed/trust2/300/200.jpg"
+                ]
+            },
+            "future-relationships": {
+                title: "Future Relationship Goals",
+                text: "Desire for polygamous relationships with clear boundaries. Multiple partners can provide different types of connection without the pressure of exclusivity. It's about mutual respect and clear communication.",
+                images: [
+                    "https://picsum.photos/seed/future1/300/200.jpg",
+                    "https://picsum.photos/seed/future2/300/200.jpg"
+                ]
+            }
+        };
+
+        // Function to apply visual effects
+        function applyVisualEffects(element) {
+            element.style.transition = "all 2s ease";
+            
+            // Apply hue rotation effect
+            setInterval(() => {
+                const randomHue = Math.floor(Math.random() * 360);
+                element.style.filter = `hue-rotate(${randomHue}deg) saturate(1.5)`;
+                
+                setTimeout(() => {
+                    element.style.filter = "none";
+                }, 2000);
+            }, 4000);
+        }
+
+        // Function to speak text with AI voice
+        async function speakText(text, element) {
+            if (currentSpeech) {
+                currentSpeech.stop();
+            }
+
+            // Create speech synthesis
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            // Add voice variation
+            const voices = speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                utterance.voice = voices[Math.floor(Math.random() * voices.length)];
+            }
+
+            currentSpeech = utterance;
+            
+            // Update progress bar during speech
+            const progressBar = element.querySelector('.progress-fill');
+            const startTime = Date.now();
+            const duration = text.length * 60; // Approximate duration
+            
+            const updateProgress = () => {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min((elapsed / duration) * 100, 100);
+                progressBar.style.width = `${progress}%`;
+                
+                if (progress < 100 && currentSpeech === utterance) {
+                    requestAnimationFrame(updateProgress);
+                } else {
+                    progressBar.style.width = '0%';
+                }
+            };
+            
+            updateProgress();
+            
+            // Start speaking
+            speechSynthesis.speak(utterance);
+        }
+
+        // Handle table row clicks
+        document.querySelectorAll('#philosophyTable tbody tr').forEach(row => {
+            row.addEventListener('click', function() {
+                const topic = this.getAttribute('data-topic');
+                showInteractiveContent(topic);
+            });
+        });
+
+        // Show interactive content
+        function showInteractiveContent(topic) {
+            const content = contentData[topic];
+            const container = document.getElementById('interactiveContent');
+            
+            container.innerHTML = `
+                <div class="interactive-content" id="content-${topic}">
+                    <h2>${content.title}</h2>
+                    <p>${content.text}</p>
+                    
+                    <div class="image-gallery">
+                        ${content.images.map(img => `<img src="${img}" alt="Related image" class="gallery-image">`).join('')}
+                    </div>
+                    
+                    <div class="voice-controls">
+                        <button onclick="speakText('${content.text.replace(/'/g, "\\'")}', document.getElementById('content-${topic}'))">
+                            🔊 Speak Text
+                        </button>
+                        <button onclick="stopSpeaking()">⏹️ Stop</button>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            `;
+            
+            // Apply visual effects
+            const contentElement = document.getElementById(`content-${topic}`);
+            applyVisualEffects(contentElement);
+            
+            // Auto-play speech
+            setTimeout(() => {
+                speakText(content.text, contentElement);
+            }, 500);
+        }
+
+        // Stop speaking function
+        function stopSpeaking() {
+            if (currentSpeech) {
+                speechSynthesis.cancel();
+                currentSpeech = null;
+            }
+            document.querySelector('.progress-fill').style.width = '0%';
+        }
+
+        // Initialize page
+        window.addEventListener('load', function() {
+            // Pre-load voices
+            speechSynthesis.onvoiceschanged = function() {
+                console.log("Voices loaded");
+            };
+        });
+    </script>
+</body>
+</html>
